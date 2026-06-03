@@ -1,0 +1,57 @@
+﻿<Window x:Class="MemoMVVMWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MemoMVVMWPF"
+        xmlns:vm="clr-namespace:MemoMVVMWPF.ViewModels"
+        xmlns:classes="clr-namespace:MemoMVVMWPF.Classes"
+        mc:Ignorable="d" WindowStartupLocation="CenterScreen"
+        Title="Мемы" Height="500" Width="500">
+    <Window.Resources>
+        <classes:VisibilityImageConverter x:Key="VIConverter"/>
+    </Window.Resources>
+
+    <Window.DataContext>
+        <vm:MainViewModel/>
+    </Window.DataContext>
+
+    <Grid Margin="10" RowDefinitions="auto *">
+
+        <Label HorizontalContentAlignment="Center" FontSize="15">
+            <Grid ColumnDefinitions="auto auto auto">
+                <Label Content="{Binding CurrentPlayer}" />
+                <Label Grid.Column="1" Content="—" />
+                <Label Grid.Column="2" Content="{Binding CurrentPlayer.Score}" />
+            </Grid>
+        </Label>
+
+        <ListView HorizontalContentAlignment="Stretch"
+                  Grid.Row="1"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Center"
+                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                  ItemsSource="{Binding CardMemos}"
+                  SelectedItem="{Binding SelectedCard}">
+            <ListView.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel />
+                </ItemsPanelTemplate>
+            </ListView.ItemsPanel>
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border MinWidth="90" MinHeight="90" 
+                            BorderThickness="1" 
+                            BorderBrush="#000"
+                            CornerRadius="8"
+                            Background="#e6e6e6">
+                        <Image Stretch="Uniform" Source="{Binding Path}" MaxWidth="90" MaxHeight="90"
+                               Visibility="{Binding ImageVisibility, 
+                            Mode=TwoWay,
+                            Converter={StaticResource VIConverter}}"/>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Window>
